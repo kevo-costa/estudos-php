@@ -1,0 +1,16 @@
+{
+    "name": "kevin/cursos",
+    "description": "Gerenciador de cursos",
+    "type": "project",
+    "autoload": {
+        "psr-4": {
+            "Kevin\\Cursos\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Kevin Costa"
+        }
+    ],
+    "require": {}
+}
