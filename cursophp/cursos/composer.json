@@ -12,5 +12,8 @@
             "name": "Kevin Costa"
         }
     ],
-    "require": {}
+    "require": {
+        "doctrine/orm": "^3.8",
+        "symfony/cache": "^7.4"
+    }
 }
