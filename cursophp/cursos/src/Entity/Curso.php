@@ -2,26 +2,21 @@
 
 namespace Kevin\Cursos\Entity;
 
-/**
- * @Entity
- */
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+#[ORM\Table(name: 'cursos')]
 class Curso
 {
-    /**
-     * @Id
-     * @GeneratedValue
-     * @Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
     private int $id;
 
-    /**
-     * @Column(type="string")
-    */
+    #[ORM\Column(type: 'string')]
     private string $nomeCurso;
 
-    /**
-     * @Column(type="integer")
-    */
+    #[ORM\Column(type: 'integer')]
     private int $ch;
 
     public function getId(): int
@@ -29,8 +24,7 @@ class Curso
         return $this->id;
     }
 
-
-    public function setId($id): self
+    public function setId(int $id): self
     {
         $this->id = $id;
         return $this;
@@ -41,7 +35,7 @@ class Curso
         return $this->nomeCurso;
     }
 
-    public function setNomeCurso($nome)
+    public function setNomeCurso(string $nome): void
     {
         $this->nomeCurso = $nome;
     }
@@ -51,9 +45,8 @@ class Curso
         return $this->ch;
     }
 
-    public function setCh($ch)
+    public function setCh(int $ch): void
     {
         $this->ch = $ch;
     }
-
 }

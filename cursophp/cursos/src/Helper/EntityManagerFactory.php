@@ -26,9 +26,8 @@ class EntityManagerFactory
         // 2. Parâmetros de conexão do SQLite
         $connectionParams = [
             'driver' => 'pdo_sqlite',
-            'path' => 'C:\xampp\htdocs\cursophp\cursos\var\data\banco.sqlite'
+            'path' => $rootDir . '/var/data/banco.sqlite'
         ];
-
         // 3. Criação da conexão usando o DriverManager
         $connection = DriverManager::getConnection($connectionParams, $config);
 

@@ -1,9 +1,14 @@
 <?php
-$caminhoPasta = __DIR__ . '/var/data';
-if (!is_dir($caminhoPasta)) {
-    mkdir($caminhoPasta, 0777, true);
-}
 
-$pdo = new PDO('sqlite:' . $caminhoPasta . '/banco.sqlite');
-$pdo->exec("CREATE TABLE IF NOT EXISTS teste_conexao (id INTEGER PRIMARY KEY);");
-echo "Banco forçado e criado com sucesso em: " . $caminhoPasta;
+require_once __DIR__ . '/vendor/autoload.php';
+
+use Kevin\Cursos\Helper\EntityManagerFactory;
+use Doctrine\ORM\Tools\SchemaTool;
+
+
+$entityManager = (new EntityManagerFactory())->getEntityManager();
+$metaData = $entityManager->getMetadataFactory()->getAllMetadata();
+$schemaTool = new SchemaTool($entityManager);
+
+// Cria a tabela 'cursos' com base na entidade Curso.php
+$schemaTool->createSchema($metaData);
